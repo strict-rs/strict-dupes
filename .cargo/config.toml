@@ -5,10 +5,8 @@
 # in the justfile.
 
 [alias]
-# Workspace automation lives in the `stask` crate. `cargo stask <sub>` expands
-# to `cargo run --package stask --quiet -- <sub>`. Every subcommand is Rust
-# code covered by the same workspace lint policy and unit-testable.
-stask   = ["run", "--package", "stask", "--quiet", "--"]
+# Run extensions in the independent stask workspace and reuse the root build directory.
+stask = ["run", "--manifest-path", "stask/Cargo.toml", "--target-dir", "target", "--quiet", "--"]
 
 # Low-level primitives used by both stask and humans.
 xtest   = ["test",   "--workspace", "--all-targets", "--all-features"]

@@ -1,5 +1,6 @@
 [package]
 name = "dupes-core"
+publish = ["strict"]
 version.workspace = true
 edition = { workspace = true }
 license.workspace = true

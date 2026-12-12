@@ -1,5 +1,6 @@
 [package]
 name = "cargo-dupes"
+publish = ["strict"]
 version.workspace = true
 edition = { workspace = true }
 license.workspace = true
@@ -22,11 +23,10 @@ thiserror = { workspace = true }
 
 [dev-dependencies]
 assert_cmd = { workspace = true }
-dupes-cli-test-support = { path = "../dupes-cli-test-support" , version = "0.3.0" }
+dupes-cli-test-support = { workspace = true }
 predicates = { workspace = true }
 tempfile = { workspace = true }
 serde_json = { workspace = true }
-cargo-husky = { workspace = true }
 strict-test-support = { workspace = true }
 syn = { workspace = true }
 proc-macro2 = { workspace = true }

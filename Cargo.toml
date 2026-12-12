@@ -2,12 +2,11 @@
 version = "0.3.0"
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/earthlings-dev/cargo-dupes"
-authors = ["Matjaz Domen Pecan <matjaz.pecan@gmail.com>", "Takumi Shimada <hello@takumi.earth"]
-rust-version = "1.98"
+repository = "https://github.com/strict-rs/strict-dupes"
+authors = ["Matjaz Domen Pecan <matjaz.pecan@gmail.com>", "Takumi Shimada <hello@takumi.earth>"]
+rust-version = "1.100"
 categories = ["development-tools"]
-publish = false
-license-file = "LICENSE"
+readme = "README.md"
 
 # [workspace.lints.clippy]
 # pedantic = { level = "warn", priority = -1 }
@@ -28,7 +27,6 @@ license-file = "LICENSE"
 
 [workspace]
 members  = [
-    "stask",
     "dupes-core",
     "dupes-treesitter",
     "dupes-python",
@@ -42,7 +40,7 @@ resolver = "3"
 # ─── Shared dependencies (populate here; members refer via `.workspace = true`) ─
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
-walkdir = "2"
+walkdir = "3"
 tempfile = "3"
 tree-sitter = "0.27"
 tree-sitter-python = "0.25"
@@ -52,65 +50,19 @@ ignore = "0.4"
 clap = { version = "4", features = ["derive"] }
 assert_cmd = "2"
 predicates = "3"
-cargo-husky = { version = "1.5", default-features = false, features = ["user-hooks"] }
 
-dupes-core = { path = "dupes-core", version = "0.3.0" }
-dupes-treesitter = { path = "dupes-treesitter", version = "0.3.0" }
-dupes-python = { path = "dupes-python", version = "0.3.0" }
-dupes-rust = { path = "dupes-rust", version = "0.3.0" }
+dupes-core = { path = "dupes-core", version = "0.3.0", registry = "strict" }
+dupes-treesitter = { path = "dupes-treesitter", version = "0.3.0", registry = "strict" }
+dupes-python = { path = "dupes-python", version = "0.3.0", registry = "strict" }
+dupes-rust = { path = "dupes-rust", version = "0.3.0", registry = "strict" }
+dupes-cli-test-support = { path = "dupes-cli-test-support" }
 
-# CLI
-bpaf = { version = "0.10", features = [ "autocomplete", "batteries", "dull-color", "docgen" ], default-features = false, git = "https://github.com/strict-rs/strict-bpaf.git", branch = "async"}
-
-# Errors — derive Display / Error / From for the workspace's typed error enums.
-thiserror = { version = "2", git = "https://github.com/strict-rs/strict-thiserror.git", branch = "strict"}
-
-# Panic-free test vocabulary, consumed as an external git crate, tracking the
-# crate's main branch. The version requirement (kept in sync with the crate's own
-# version) keeps it off cargo-deny's wildcard ban; `Cargo.lock` records the
-# resolved commit, refreshed by `cargo update -p strict-test-support`.
-strict-test-support = { version = "0.1.0", default-features = false, git = "https://github.com/earthlings-dev/strict-test-support-rs.git", branch = "main"}
-
-# Source analysis — powers the `cq` cyclomatic-complexity gate in stask.
-# `span-locations` makes `proc_macro2::Span::start().line` meaningful outside a
-# proc-macro (stask parses files in a normal binary).
-syn         = { version = "3", features = ["full", "visit", "extra-traits"] }
+thiserror = { version = "2.1.0", registry = "strict" }
+strict-test-support = { version = "0.2.0", default-features = false, registry = "strict" }
+syn = { version = "3", features = ["full", "visit", "extra-traits"] }
 proc-macro2 = { version = "1", features = ["span-locations"] }
-
-# Workspace introspection — stask uses `cargo metadata` (via this crate) to find
-# the workspace root for `ensure_root` and to map a path operand to its owning
-# crate for scoped commands, instead of hand-rolling manifest discovery.
-cargo_metadata = "0.23"
-
-# JSON — canonicalizes the `tokei` metrics report (sorts the per-file reports and
-# keys) so the transient `cov/tokei.json` report is byte-stable for local
-# inspection and deterministic badge derivation. `tokei` itself emits file reports in nondeterministic order.
 serde_json = "1"
-
-# TOML — the badge generator derives policy badges (edition, toolchain channel,
-# unsafe stance, duplication ceiling) from the workspace's own config files
-# instead of hard-coding claims that could rot.
-toml = "1.1"
-
-# Terminal styling — stask uses semantic styles and renders ANSI only through a
-# shared color policy.
-anstyle = "1"
-
-# Synchronous mutex — backs the capturable `Output` sink in stask so tests can
-# capture semantic output instead of leaking it to the terminal. `std::sync`
-# `Mutex`/`RwLock` are disallowed in clippy.toml ("prefer parking_lot in sync
-# code"); stask is fully synchronous, so the await-holding hazard never applies.
-parking_lot = "0.12"
-
-tracing            = { version = "0.4.0", git = "https://github.com/strict-rs/strict-tracing.git", branch = "strict"}
-tracing-subscriber = { version = "0.4.0", git = "https://github.com/strict-rs/strict-tracing.git", branch = "strict"}
-
-template-core = { version = "0.3.0", git = "https://github.com/earthlings-dev/template-rs.git", branch = "main"}
-template-stask = { version = "0.3.0", git = "https://github.com/earthlings-dev/template-rs.git", branch = "main"}
-trybuild = { version = "1", git = "https://github.com/strict-rs/strict-trybuild.git", branch = "strict"}
-snapbox = { version = "1.2", features = ["diff"], default-features = false }
-proptest = { version = "2", features = ["std", "strict-test"], default-features = false, git = "https://github.com/strict-rs/strict-proptest.git", branch = "strict"}
-toml_edit = "0.25"
+toml = "1.2"
 
 # ─── Release profile: small, fast, abort-on-panic ──────────────────────────
 [profile.release]
@@ -528,18 +480,8 @@ pub_use                                  = "allow"   # re-export idiom
 ref_binding_to_reference                 = "allow"   # contradicts pattern_type_mismatch
 blanket_clippy_restriction_lints         = "allow"   # we intentionally enable restriction individually
 
-
-
-
-
 [patch.crates-io]
-"thiserror" = {  version = "2.1.0", git = "https://github.com/strict-rs/strict-thiserror.git", branch = "strict" }
-
-[patch."https://github.com/earthlings-dev/cargo-dupes.git"]
-cargo-dupes = { path = "cargo-dupes" }
-code-dupes = { path = "code-dupes" }
-dupes-cli-test-support = { path = "dupes-cli-test-support" }
-dupes-core = { path = "dupes-core" }
-dupes-python = { path = "dupes-python" }
-dupes-rust = { path = "dupes-rust" }
-dupes-treesitter = { path = "dupes-treesitter" }
+proc-macro2 = { version = "=1.0.108", registry = "strict" }
+quote = { version = "=1.0.48", registry = "strict" }
+syn = { version = "=3.0.11", registry = "strict" }
+thiserror = { version = "=2.1.0", registry = "strict" }

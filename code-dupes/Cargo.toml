@@ -1,5 +1,6 @@
 [package]
 name = "code-dupes"
+publish = ["strict"]
 version.workspace = true
 edition = { workspace = true }
 license.workspace = true
@@ -25,7 +26,7 @@ thiserror = { workspace = true }
 [dev-dependencies]
 strict-test-support = { workspace = true }
 assert_cmd = { workspace = true }
-dupes-cli-test-support = { path = "../dupes-cli-test-support" , version = "0.3.0" }
+dupes-cli-test-support = { workspace = true }
 predicates = { workspace = true }
 tempfile = { workspace = true }
 serde_json = { workspace = true }

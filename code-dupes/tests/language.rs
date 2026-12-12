@@ -91,7 +91,7 @@ mod tests {
   #[test]
   fn error_on_empty_directory() -> Result<(), CliTestFailure> {
     let directory = empty_fixture()?;
-    assert_stats_error(directory.path(), "No recognized source files")
+    assert_stats_error(directory.path(), "No recognized source files found (1 entry examined)")
   }
 
   /// Unsupported extensions cannot select an analyzer.
@@ -100,7 +100,7 @@ mod tests {
     let directory = empty_fixture()?;
     write_fixture(&directory.path().join("data.csv"), "a,b,c")?;
     write_fixture(&directory.path().join("blob.dat"), "hello")?;
-    assert_stats_error(directory.path(), "No recognized source files")
+    assert_stats_error(directory.path(), "No recognized source files found (3 entries examined)")
   }
 
   /// Generic text files select line detection when no AST language is present.
@@ -196,7 +196,7 @@ mod tests {
   fn ambiguous_language_detection_errors() -> Result<(), CliTestFailure> {
     // Directory with both .rs and .py files should report ambiguity
     let directory = mixed_languages()?;
-    assert_stats_error(directory.path(), "Multiple languages detected")
+    assert_stats_error(directory.path(), "Multiple languages detected: rust, python (3 entries examined)")
   }
 
   /// An explicit language resolves a mixed-language directory.

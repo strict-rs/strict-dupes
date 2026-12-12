@@ -116,6 +116,18 @@ enum LanguageSelection {
   },
 }
 
+impl fmt::Display for LanguageSelection {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    match self {
+      Self::Requested(language) => write!(f, "requested {language} analyzer"),
+      Self::Detected {
+        language,
+        discovery,
+      } => write!(f, "detected {language}, {discovery}"),
+    }
+  }
+}
+
 impl LanguageSelection {
   /// Prepare analysis for the selected language and the root that supplied its discovery.
   #[allow(
@@ -169,6 +181,15 @@ struct LanguageDiscovery {
   entries: Vec<DiscoveredEntry>,
 }
 
+impl fmt::Display for LanguageDiscovery {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    match self.entries.len() {
+      1 => f.write_str("1 entry examined"),
+      count => write!(f, "{count} entries examined"),
+    }
+  }
+}
+
 impl LanguageDiscovery {
   /// Test the extension registry without consuming or decoding native paths.
   fn has_extension(&self, extensions: &[&str]) -> bool {
@@ -188,7 +209,7 @@ impl LanguageDiscovery {
 #[derive(Debug, thiserror::Error)]
 enum LanguageDetectionError {
   /// The walker could not produce its next entry.
-  #[error("language discovery failed: {source}")]
+  #[error("language discovery failed ({discovery}): {source}")]
   Walk {
     /// Every native observation completed before traversal failed.
     discovery: Box<LanguageDiscovery>,
@@ -196,7 +217,7 @@ enum LanguageDetectionError {
     source:    walkdir::Error,
   },
   /// Entry metadata could not be resolved.
-  #[error("cannot observe language-discovery entry {}: {source}", entry.path().display())]
+  #[error("cannot observe language-discovery entry {} ({discovery}): {source}", entry.path().display())]
   Metadata {
     /// Every native observation completed before this entry.
     discovery: Box<LanguageDiscovery>,
@@ -206,13 +227,13 @@ enum LanguageDetectionError {
     source:    io::Error,
   },
   /// A complete discovery found no supported source language.
-  #[error("No recognized source files found. Use --language to specify the language.")]
+  #[error("No recognized source files found ({discovery}). Use --language to specify the language.")]
   NoRecognizedFiles {
     /// Complete discovery, including unrecognized entries and excluded directories.
     discovery: LanguageDiscovery,
   },
   /// A complete discovery found more than one AST language.
-  #[error("Multiple languages detected: {}. Use --language to specify which to analyze.", languages.iter().map(ToString::to_string).collect::<Vec<_>>().join(", "))]
+  #[error("Multiple languages detected: {} ({discovery}). Use --language to specify which to analyze.", languages.iter().map(ToString::to_string).collect::<Vec<_>>().join(", "))]
   Ambiguous {
     /// Complete discovery used to identify the competing languages.
     discovery: LanguageDiscovery,
@@ -264,7 +285,7 @@ enum CommandError {
   #[error(transparent)]
   Root(#[from] CliError),
   /// The shared command failed during preparation, warning output, or dispatch.
-  #[error("{source}")]
+  #[error("{source}{}", selection.as_ref().map_or_else(String::new, |chosen| format!(" ({chosen})")))]
   Command {
     /// Explicit or discovered language selection, when reached before failure.
     selection: Option<LanguageSelection>,

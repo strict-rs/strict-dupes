@@ -19,8 +19,10 @@ cov/
 # Rustfmt backup
 **/*.bk
 
-# Intentionally do not lock
 Cargo.lock
+!/Cargo.lock
+!/stask/Cargo.lock
+/stask/target/
 
 # Editor / IDE
 .idea/
