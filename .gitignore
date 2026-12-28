@@ -19,7 +19,6 @@ cov/
 # Rustfmt backup
 **/*.bk
 
-Cargo.lock
 !/Cargo.lock
 !/stask/Cargo.lock
 /stask/target/
