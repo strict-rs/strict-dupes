@@ -1,6 +1,7 @@
 [package]
 name = "dupes-treesitter"
-publish = ["strict"]
+publish = ["cargo-strict"]
+include = ["/src/**", "/tests/**", "/CHANGELOG.md", "/README.md"]
 version.workspace = true
 edition = { workspace = true }
 license.workspace = true
@@ -8,7 +9,7 @@ repository.workspace = true
 authors.workspace = true
 rust-version = { workspace = true }
 description = "Tree-sitter normalization bridge for dupes-core"
-readme.workspace = true
+readme = "README.md"
 keywords = ["duplicates", "code-quality", "tree-sitter", "ast"]
 categories.workspace = true
 

@@ -352,7 +352,7 @@ mod tests {
     #[error(transparent)]
     Scan(#[from] ScanError),
     /// A scan returned an unexpected result or lost native evidence.
-    #[error("scan outcome expectation failed: {source}")]
+    #[error("scan returned {outcome:?} in violation of {source}")]
     ScanExpectation {
       /// Complete result observed at the scanner boundary.
       outcome: Box<Result<SourceScan, ScanError>>,
@@ -360,7 +360,7 @@ mod tests {
       source:  ConditionFailure,
     },
     /// An exclusion decision differed from the expected policy attribution.
-    #[error("path exclusion expectation failed for {}: {source}; outcome: {outcome:?}", path.display())]
+    #[error("expected {expected:?} for {} under {patterns:?}, observed {outcome:?} with {source}", path.display())]
     PathExclusion {
       /// Native path supplied to the classifier.
       path:     PathBuf,

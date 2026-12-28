@@ -99,10 +99,7 @@ impl TextReporter {
     show_parent: bool,
   ) -> Result<(), ReportError> {
     let fp = group.fingerprint.to_hex();
-    let group_rule = group
-      .suppressed
-      .map(|rule| format!(" [rule: {}]", rule.as_str()))
-      .unwrap_or_default();
+    let group_rule = group.suppressed.map_or_default(|rule| format!(" [rule: {}]", rule.as_str()));
     if show_similarity {
       let percentage = displayed_similarity(group, 100.0)?;
       writeln!(
@@ -129,16 +126,14 @@ impl TextReporter {
         member
           .parent_name
           .as_deref()
-          .map(|parent_name| format!(" in {parent_name}"))
-          .unwrap_or_default()
+          .map_or_default(|parent_name| format!(" in {parent_name}"))
       } else {
         String::new()
       };
       let marker = if group.suppressed.is_none() {
         member
           .suppressed
-          .map(|rule| format!(" [suppressed: {}]", rule.as_str()))
-          .unwrap_or_default()
+          .map_or_default(|rule| format!(" [suppressed: {}]", rule.as_str()))
       } else {
         String::new()
       };

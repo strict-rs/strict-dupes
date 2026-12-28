@@ -1,12 +1,11 @@
 ## Development
 
-**Requirements:** Rust 1.96+ (edition 2024)
+Use Rust `1.100` or newer with the 2024 edition. The product workspace contains the analyzers, both frontends, and their private CLI test support. The independent `stask` workspace owns repository extensions and their tests.
 
 ```sh
-cargo build          # Build
-cargo test           # Run all workspace tests
-cargo clippy         # Lint check
-cargo fmt --check    # Format check
+just fmt
+just lint
+just test-all
 ```
 
-Pre-commit hooks (via `cargo-husky`) run clippy and rustfmt automatically.
+Run the full workspace checks before committing. The Template pre-commit hook refreshes managed outputs. Keep the private test package on a local path so published binaries depend only on the analyzers and their runtime dependencies.

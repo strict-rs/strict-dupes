@@ -330,7 +330,7 @@ pub enum NodeKind {
 ///   - `Match` -> [expr, arm0, arm1, ...]
 ///   - `StructInit` -> [`rest_or_None`, field0, field1, ...]
 ///   - `MacroCall` -> [arg0, arg1, ...]
-/// - **Variable-length (0 or 1)**: `Return`, `Break` -> [] or [value]
+/// - `Return` and `Break` have either no children (`[]`) or a single child (`[value]`).
 /// - **Homogeneous**: `Block`, `Tuple`, `Array`, `Path`, `PatTuple`, etc. -> [elem0, ...]
 /// - **All other fixed**: e.g. `BinaryOp` -> [left, right], `ForLoop` -> [pat, iter, body]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -370,7 +370,7 @@ impl NormalizedNode {
     Self::leaf(NodeKind::None)
   }
 
-  /// Convert an Option<NormalizedNode> to a node, using None sentinel for absent values.
+  /// Convert an `Option<NormalizedNode>` to a node, using [`Self::none`] for an absent child.
   #[allow(
     clippy::single_call_fn,
     reason = "Optional AST children share this sentinel conversion across external language normalizers"

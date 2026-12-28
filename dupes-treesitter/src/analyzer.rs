@@ -2,7 +2,7 @@
 //!
 //! Provides [`TreeSitterAnalyzer`], a ready-made adapter that implements
 //! `dupes_core::analyzer::LanguageAnalyzer` using a [`NodeMapping`], a tree-sitter
-//! query, and a tree-sitter [`Language`]. Language-specific crates can construct
+//! query, and a [`tree_sitter::Language`]. Language-specific crates can construct
 //! one with their grammar and mapping to get full duplication analysis without
 //! writing custom parsing logic.
 

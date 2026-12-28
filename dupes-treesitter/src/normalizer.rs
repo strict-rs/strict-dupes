@@ -430,8 +430,7 @@ fn normalize_call(
   Ok(NormalizedNode::with_children(NodeKind::Call, children))
 }
 
-/// Normalize a return statement.
-/// Produces: [] or [value]
+/// Normalize a return statement with children `[]` or `[value]`.
 #[allow(
   clippy::single_call_fn,
   reason = "Return normalization distinguishes an empty return from its normalized payload"

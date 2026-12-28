@@ -202,6 +202,8 @@ disallowed-types = [
 ]
 allowed-duplicate-crates = [
     "syn",
+    # Language discovery uses walkdir 3 directly. The scanner's ignore 0.4 uses walkdir 2 internally.
+    "walkdir",
     "windows-link",
     "windows-sys",
 ]

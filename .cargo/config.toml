@@ -6,11 +6,11 @@
 
 [alias]
 # Run extensions in the independent stask workspace and reuse the root build directory.
-stask = ["run", "--manifest-path", "stask/Cargo.toml", "--target-dir", "target", "--quiet", "--"]
+stask = ["run", "--manifest-path", "stask/Cargo.toml", "--target-dir", "target", "--"]
 
 # Low-level primitives used by both stask and humans.
 xtest   = ["test",   "--workspace", "--all-targets", "--all-features"]
-xcheck  = ["check",  "--workspace", "--all-targets", "--all-features", "--locked"]
+xcheck  = ["check",  "--workspace", "--all-targets", "--all-features"]
 xclippy = ["clippy", "--workspace", "--all-targets", "--all-features"]
 xdoc    = ["doc",    "--workspace", "--all-features", "--no-deps"]
 xbuild  = ["build",  "--workspace", "--all-targets", "--all-features", "--release"]

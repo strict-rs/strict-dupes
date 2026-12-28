@@ -848,7 +848,7 @@ mod tests {
 
   /// Complete inputs and outcomes of a failed group-total expectation.
   #[derive(Debug, thiserror::Error)]
-  #[error("group-count expectation failed for {match_kind}: {source}; observed: {outcome:?}; expected: {expected:?}")]
+  #[error("expected {match_kind} count {expected:?} for {stats:?}, observed {outcome:?} with {source}")]
   struct CountTestFailure {
     /// Original statistics submitted to the counting operation.
     stats:      DuplicationStats,

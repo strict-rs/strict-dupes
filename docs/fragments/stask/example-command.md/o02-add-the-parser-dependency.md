@@ -1,10 +1,13 @@
 ## Add the parser dependency
 
-The empty registry already depends on `template-core` and `template-stask`. Add `bpaf` only when the repository gains its first typed extension parser:
+Extend `[dependencies]` in the independent `stask/Cargo.toml`. When a handler first uses `template-core`, move it from `[dev-dependencies]` to `[dependencies]`. Keep `strict-test-support` as a development dependency and `publish = false` on the runner. Match the `bpaf` and `template-core` releases used by `template-stask` so the parser and handler share types.
 
 ```toml
 [dependencies]
-bpaf.workspace = true
-template-core.workspace = true
-template-stask.workspace = true
+bpaf = { version = "0.10.2", registry = "cargo-strict", default-features = false }
+template-core = { version = "0.17.2", registry = "cargo-strict" }
+template-stask = { version = "0.17.2", registry = "cargo-strict" }
+thiserror = { version = "2.1.2", registry = "cargo-strict" }
 ```
+
+Let the strict runtime select its compatible derive on the same index. Patch incoming requests for the runtime at their original sources. Refresh the runner lock and inspect the selected package IDs.

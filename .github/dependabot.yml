@@ -1,7 +1,4 @@
-# Dependabot covers ONLY the pinned GitHub Actions versions (checkout,
-# rust-cache, upload-artifact, ...). Cargo dependency freshness is deliberately
-# excluded: it is owned by the workspace automation — `just update`,
-# `just upgrade`, and `just outdated` (see the README recipes table).
+# Review Cargo and GitHub Actions updates separately. Keep the registry and feature selections in Cargo.toml.
 version: 2
 updates:
   - package-ecosystem: cargo

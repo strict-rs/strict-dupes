@@ -524,7 +524,7 @@ mod tests {
     #[error(transparent)]
     Load(#[from] ConfigLoadError),
     /// A loading outcome did not satisfy the expected preservation contract.
-    #[error("configuration outcome expectation failed: {source}")]
+    #[error("configuration load returned {outcome:?} in violation of {source}")]
     LoadExpectation {
       /// Complete successful or failed configuration load.
       outcome: Box<Result<Config, ConfigLoadError>>,

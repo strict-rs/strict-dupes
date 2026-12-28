@@ -90,7 +90,7 @@ enum ReportTestFailure {
   #[error(transparent)]
   TextComparison(#[from] ComparisonFailure<String, String>),
   /// Rendering failed after producing the retained output prefix.
-  #[error("report rendering failed")]
+  #[error("report rendering failed after {} bytes with {source}", output.len())]
   Render {
     /// Bytes successfully written before the failure.
     output: Vec<u8>,
@@ -111,7 +111,7 @@ enum ReportTestFailure {
   #[error(transparent)]
   Utf8(#[from] FromUtf8Error),
   /// A rendered JSON document could not be decoded.
-  #[error("rendered report is not valid JSON")]
+  #[error("cannot decode the {}-byte JSON report due to {source}", output.len())]
   Json {
     /// Complete bytes supplied to the decoder.
     output: Vec<u8>,
@@ -1277,11 +1277,11 @@ impl DuplicateCoverage {
   }
 }
 
-/// One cross-dimension coverage event: the AST/sub group at `coverer` (in
-/// [`DuplicateCoverage`] construction order) covered a generic group.
+/// A precise AST or sub-AST group covers a generic duplicate group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CoverageNoteSource {
-  /// Position of the precise group in the coverage index.
+  /// Zero-based index across exact and near AST groups, followed by exact and near sub-AST groups
+  /// when their spans are precise.
   pub coverer:    usize,
   /// Detection dimension of the covered group.
   pub dimension:  DetectionDimension,
@@ -1704,7 +1704,7 @@ mod tests {
     #[error(transparent)]
     Analysis(#[from] AnalysisError),
     /// Line-window assertions failed after measuring the complete finding population.
-    #[error("line-window measurements violate the fixture contract: {source}")]
+    #[error("line-window measurements {measurements:?} violate the fixture contract for {analysis:?} with {source}")]
     LineMeasurements {
       /// Complete analysis owning every measured member.
       analysis:     Box<AnalysisResult>,
@@ -1725,7 +1725,7 @@ mod tests {
       source: Box<Self>,
     },
     /// The pipeline returned an unexpected partial result or failure.
-    #[error("pipeline outcome expectation failed: {source}")]
+    #[error("pipeline outcome {outcome:?} violates the expected contract with {source}")]
     Expectation {
       /// Complete native pipeline result, retained for inspection.
       outcome: Box<Result<AnalysisResult, AnalysisError>>,
@@ -1733,7 +1733,7 @@ mod tests {
       source:  ConditionFailure,
     },
     /// A later outcome failed to preserve the findings and warnings from its baseline.
-    #[error("pipeline preservation comparison failed: {source}")]
+    #[error("pipeline result {outcome:?} differs from baseline {baseline:?} with {source}")]
     Comparison {
       /// Complete successful baseline for the unchanged source corpus.
       baseline: Box<AnalysisResult>,
@@ -1743,7 +1743,7 @@ mod tests {
       source:   ConditionFailure,
     },
     /// Coverage annotations differ from the expected complete AST and sub-AST groups.
-    #[error("coverage annotation expectation failed: {source}")]
+    #[error("expected coverage annotations {expected:?}, observed {outcome:?} with {source}")]
     Coverage {
       /// Complete annotated groups in AST then sub-AST order.
       outcome:  Box<(MatchedGroups, MatchedGroups)>,

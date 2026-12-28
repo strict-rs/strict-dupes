@@ -127,12 +127,7 @@ pub(super) fn reference_node<T: ?Sized>(
 
 /// Normalize expression-list macro arguments or retain an opaque syntax node.
 pub(super) fn normalize_macro(mac: &syn::Macro, ctx: &mut NormalizationContext) -> NormalizedNode {
-  let name = mac
-    .path
-    .segments
-    .last()
-    .map(|segment| segment.ident.to_string())
-    .unwrap_or_default();
+  let name = mac.path.segments.last().map_or_default(|segment| segment.ident.to_string());
   let args = if mac.tokens.is_empty() {
     Vec::new()
   } else {

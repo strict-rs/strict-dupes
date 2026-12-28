@@ -70,13 +70,10 @@ pub fn extract(path: &Path, source: &str, config: &Config) -> TextUnits {
       let Some(ref context) = declarations else {
         continue;
       };
-      let imports = &context.imports;
-      let range = unit.line_start..=unit.line_end;
-      let only_imports = range.clone().any(|line| imports.contains(&line))
-        && range
-          .clone()
-          .all(|line| imports.contains(&line) || source_lines.comments.contains(&line))
-        && range.clone().all(|line| !source_lines.quoted_continuations.contains(&line));
+      // The comment-only case above guarantees at least one non-comment line.
+      let only_imports = (unit.line_start..=unit.line_end).all(|line| {
+        (context.imports.contains(&line) || source_lines.comments.contains(&line)) && !source_lines.quoted_continuations.contains(&line)
+      });
       unit.suppressed = if only_imports {
         config.suppression.allow(import_rule)
       } else {

@@ -283,7 +283,7 @@ fn normalize_expr_pair(kind: NodeKind, left: &syn::Expr, right: &syn::Expr, ctx:
 
 /// Build a node whose children are an optional expression payload.
 fn node_with_optional_expr(kind: NodeKind, expr: Option<&syn::Expr>, ctx: &mut NormalizationContext) -> NormalizedNode {
-  let children = expr.map(|expression| vec![normalize_expr(expression, ctx)]).unwrap_or_default();
+  let children = expr.map_or_default(|expression| vec![normalize_expr(expression, ctx)]);
   NormalizedNode::with_children(kind, children)
 }
 

@@ -615,7 +615,7 @@ mod tests {
     #[error(transparent)]
     Assertion(#[from] ConditionFailure),
     /// A rejected load did not preserve the expected native failure evidence.
-    #[error("registry load expectation failed: {source}")]
+    #[error("registry load returned {outcome:?} in violation of {source}")]
     LoadExpectation {
       /// Complete result observed at the loader boundary.
       outcome: Box<Result<IgnoreFileLoad, IgnoreFileError>>,
@@ -635,7 +635,7 @@ mod tests {
       source:   ConditionFailure,
     },
     /// A rejected write did not preserve its model and native failure evidence.
-    #[error("registry save expectation failed: {source}")]
+    #[error("registry save returned {outcome:?} in violation of {source}")]
     SaveExpectation {
       /// Complete result observed at the persistence boundary.
       outcome: Box<Result<IgnoreFileWrite, IgnoreFileError>>,

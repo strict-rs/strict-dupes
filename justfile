@@ -1,4 +1,4 @@
-set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
+set shell := ["bash", "--norc", "-eu", "-o", "pipefail", "-c"]
 # Local Windows developers get PowerShell (always present) instead of just's
 # default `sh`; installed `template` workflows remain plain invocations
 # under both shells.
@@ -112,6 +112,10 @@ update:
 # Report outdated workspace dependencies.
 outdated:
     template outdated
+
+# Publish the selected packages with Cargo's registry and scope options.
+publish *args:
+    template publish --from "{{invocation_directory()}}" {{args}}
 
 # Apply the configured or explicitly selected template branch without merging
 # template history; the sidecar remains the sole steady-state source authority.

@@ -1,13 +1,13 @@
 [package]
 name = "stask"
-version = "0.3.0"
+version = "0.3.3"
 edition = "2024"
 authors = ["Matjaz Domen Pecan <matjaz.pecan@gmail.com>","Takumi Shimada <hello@takumi.earth>"]
 repository = "https://github.com/strict-rs/strict-dupes"
 rust-version = "1.100"
 license-file = "../LICENSE"
 publish = false
-readme = "../README.md"
+readme = "README.md"
 description = "Repository-specific `x` extension runner for the installed `template` workflow."
 default-run = "stask"
 
@@ -20,20 +20,24 @@ name = "stask"
 path = "src/main.rs"
 
 [dependencies]
-template-core = { version = "0.6.3", registry = "strict" }
-template-stask = { version = "0.6.3", registry = "strict" }
+template-stask = { version = "0.17.2", registry = "cargo-strict" }
 
 [dev-dependencies]
-strict-test-support = { version = "0.2.0", registry = "strict" }
+template-core = { version = "0.17.2", registry = "cargo-strict" }
+strict-test-support = { version = "0.5.4", registry = "cargo-strict" }
 
 [workspace]
 resolver = "3"
 
+[patch.strict]
+logos = { version = "0.17.3", registry = "cargo-strict" }
+thiserror = { version = "2.1.2", registry = "cargo-strict" }
+
 [patch.crates-io]
-proc-macro2 = { version = "=1.0.108", registry = "strict" }
-quote = { version = "=1.0.48", registry = "strict" }
-syn = { version = "=3.0.11", registry = "strict" }
-thiserror = { version = "=2.1.0", registry = "strict" }
+proc-macro2 = { version = "1.0.113", registry = "cargo-upgrade" }
+quote = { version = "1.0.50", registry = "cargo-upgrade" }
+syn = { version = "3.0.14", registry = "cargo-upgrade" }
+thiserror = { version = "2.1.2", registry = "cargo-strict" }
 
 [lints.rust]
 unsafe_code = "forbid"

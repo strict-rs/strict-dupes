@@ -73,7 +73,7 @@ mod tests {
       source: ConditionFailure,
     },
     /// Exact grouping returned a different number of independent families.
-    #[error("exact-group count expectation failed: {source}; groups: {groups:?}")]
+    #[error("grouping {} units produced {groups:?} in violation of {source}", units.len())]
     GroupCount {
       /// Complete source-unit population passed to grouping.
       units:  Vec<CodeUnit>,

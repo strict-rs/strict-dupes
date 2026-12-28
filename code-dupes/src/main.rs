@@ -118,11 +118,11 @@ enum LanguageSelection {
 
 impl fmt::Display for LanguageSelection {
   fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-    match self {
+    match *self {
       Self::Requested(language) => write!(f, "requested {language} analyzer"),
       Self::Detected {
         language,
-        discovery,
+        ref discovery,
       } => write!(f, "detected {language}, {discovery}"),
     }
   }

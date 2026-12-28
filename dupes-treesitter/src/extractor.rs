@@ -361,7 +361,7 @@ mod tests {
       field: &'static str,
     },
     /// The selected fixture node is outside its source buffer.
-    #[error("cannot corrupt the fixture node at {range:?}")]
+    #[error("the node at {range:?} exceeds the {}-byte fixture", input.len())]
     SourceRange {
       /// Complete bytes before fixture corruption.
       input: Vec<u8>,
